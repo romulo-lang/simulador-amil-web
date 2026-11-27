@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador RFP AMIL – Mirae</title>
+  <meta name="description" content="Simulador de escalas médicas do pronto-socorro – RFP AMIL (Mirae).">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="icone.png">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div id="carregando"><div class="giro"></div><div>Simulador RFP AMIL</div>
+    <div style="font-size:13px;opacity:.85">Carregando dados e otimizador da escala…</div></div>
+
+  <header class="topo">
+    <div class="topo-linha">
+      <h1>Simulador RFP AMIL</h1>
+      <div class="seletor"><label for="hospital"><b>Hospital</b></label><select id="hospital"></select></div>
+      <img class="logo" src="logo_mirae.png" alt="Mirae">
+    </div>
+    <div class="resumo-topo" id="resumo-topo"></div>
+    <nav class="abas">
+      <button data-aba="hospital" class="ativa">Hospital</button>
+      <button data-aba="consolidado">Consolidado RFP</button>
+      <button data-aba="diagnostico">Diagnóstico dos dados</button>
+      <button data-aba="sobre">Como funciona</button>
+      <div class="acoes">
+        <button class="btn" id="btn-excel" title="Exportar o hospital selecionado para Excel">Excel</button>
+        <button class="btn" id="btn-pdf" title="Imprimir ou salvar em PDF">Imprimir / PDF</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="aba-hospital"></section>
+    <section id="aba-consolidado" hidden></section>
+    <section id="aba-diagnostico" hidden></section>
+    <section id="aba-sobre" hidden></section>
+    <div id="impressao" class="so-impressao"></div>
+    <p class="rodape">Mirae · Simulador RFP AMIL (versão web) · o cálculo roda no seu navegador; as premissas que você alterar
+      ficam salvas só neste navegador.</p>
+  </main>
+
+  <script src="vendor/highs.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+  <script src="nucleo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
